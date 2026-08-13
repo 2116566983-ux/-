@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box{
+            text-align: center;
+        }
+        #listbox{
+            width: 500px;
+            height: 300px;
+            border: 2px solid #4CAF50;
+            margin: 20px auto;
+        }
+        .he{
+            display: flex;
+            gap:10px;
+            justify-content: center;
+            border: 2px solid #1b1414; 
+            margin:2px;
+            text-align: center;
+        }
+        .finish{
+            text-decoration: line-through;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="box">
+        <input type="text" id="input" placeholder="输入任务">
+        <button id="add">添加任务</button>
+        <div id="listbox"></div> 
+    </div>
+</body>
+<script>
+
+/*固定组件*/
+
+    const listbox = document.getElementById('listbox');
+    const input = document.getElementById('input');
+    const add = document.getElementById('add');
+
+
+
+/*数组*/
+
+    let list = [
+        {id:'1',text:'kaoji',done:false},
+        {id:'2',text:'shalen',done:false}
+    ]
+  
+    render();
+
+/*点击*/
+    add.addEventListener('click',function(){
+        addf();
+        render();
+    })
+    input.addEventListener('keydown',function(e){
+        if(e.key=='Enter'){
+            addf();
+            render();
+        }
+    })
+
+
+
+    listbox.addEventListener('click', function(e){
+
+        if(e.target.classList.contains('del')){
+            let c = e.target.closest('.he').id;
+
+            list = list.filter(item => item.id !== c);
+
+            render();
+        }
+
+        if(e.target.classList.contains('done')){
+            let u = e.target.closest('.he').id;
+
+            list.find(item => item.id == u).done = true;
+
+            render();
+        }
+
+    });
+    
+/*显示*/
+    function render(){
+        listbox.innerHTML = '';
+        list.forEach(item=>{
+
+            listbox.innerHTML +=`
+            <div class='he' id='${item.id}'>
+                <span id='text' class = "${item.done?'finish':''}">${item.text}</span>
+                <button class='del'>删除</button>
+                <button class='done'>已完成</button>
+            </div>`;
+        })
+    }
+/*添加*/
+    function addf(){
+        let i = input.value.trim();
+
+        if(!i){alert('卡了你个傻逼');
+        return;}
+
+        list.push({
+            id:Date.now().toString(),
+            text:i,
+            done:false
+        })
+        input.value = '';
+    }
+</script>
+</html>
